@@ -1,0 +1,199 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   FONTS — Lucky Chicken Dhaba
+   Display: Fraunces (ornate, editorial feel for headings)
+   Body: General Sans (clean, legible)
+   ============================================================ */
+@font-face {
+  font-family: "Fraunces";
+  src: url("/assets/fonts/Fraunces.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "General Sans";
+  src: url("/assets/fonts/GeneralSans-Variable.woff2") format("woff2");
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* ── Core Palette: Warm Dhaba ──────────────────────────────
+       Deep saffron-red, earthy gold, dark charcoal, cream white
+    ────────────────────────────────────────────────────────── */
+    --background:     0.97 0.012 75;        /* warm off-white cream */
+    --foreground:     0.18 0.04 40;         /* deep charcoal-brown */
+
+    --card:           0.99 0.008 60;        /* very light cream */
+    --card-foreground: 0.18 0.04 40;
+
+    --popover:        0.99 0.008 60;
+    --popover-foreground: 0.18 0.04 40;
+
+    --primary:        0.48 0.19 35;         /* deep spiced red */
+    --primary-foreground: 0.98 0.01 75;
+
+    --secondary:      0.82 0.13 70;         /* warm saffron gold */
+    --secondary-foreground: 0.15 0.04 40;
+
+    --muted:          0.93 0.025 70;        /* light golden tint */
+    --muted-foreground: 0.45 0.04 50;
+
+    --accent:         0.72 0.18 55;         /* turmeric/amber */
+    --accent-foreground: 0.15 0.04 40;
+
+    --destructive:    0.55 0.22 25;
+    --destructive-foreground: 0.98 0.01 75;
+
+    --border:         0.85 0.04 70;
+    --input:          0.88 0.035 70;
+    --ring:           0.58 0.15 45;
+
+    --chart-1: 0.55 0.19 35;
+    --chart-2: 0.72 0.18 55;
+    --chart-3: 0.65 0.15 80;
+    --chart-4: 0.48 0.12 25;
+    --chart-5: 0.82 0.13 70;
+
+    --sidebar: 0.97 0.012 75;
+    --sidebar-foreground: 0.18 0.04 40;
+    --sidebar-primary: 0.48 0.19 35;
+    --sidebar-primary-foreground: 0.98 0.01 75;
+    --sidebar-accent: 0.93 0.025 70;
+    --sidebar-accent-foreground: 0.18 0.04 40;
+    --sidebar-border: 0.85 0.04 70;
+    --sidebar-ring: 0.58 0.15 45;
+
+    /* custom dhaba tokens */
+    --dhaba-red:      0.45 0.21 30;         /* bold tandoor red */
+    --dhaba-gold:     0.78 0.16 72;         /* warm golden yellow */
+    --dhaba-earth:    0.35 0.08 45;         /* earthy dark brown */
+    --dhaba-cream:    0.97 0.015 78;        /* warm cream background */
+    --dhaba-smoke:    0.88 0.02 60;         /* light smoke grey */
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* ── Utility classes ──────────────────────────────────────── */
+@layer utilities {
+  .font-display {
+    font-family: "Fraunces", Georgia, serif;
+  }
+  .font-body {
+    font-family: "General Sans", system-ui, sans-serif;
+  }
+
+  /* Grain texture overlay for rustic feel */
+  .grain-overlay {
+    position: relative;
+  }
+  .grain-overlay::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.04;
+    pointer-events: none;
+    border-radius: inherit;
+  }
+
+  /* Spice divider ornament */
+  .spice-divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .spice-divider::before,
+  .spice-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, oklch(var(--dhaba-gold)), transparent);
+  }
+
+  .hero-overlay {
+    background: linear-gradient(
+      to bottom,
+      oklch(var(--dhaba-earth) / 0.55) 0%,
+      oklch(var(--dhaba-red) / 0.65) 50%,
+      oklch(0.12 0.03 30 / 0.85) 100%
+    );
+  }
+
+  .card-hover {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px oklch(var(--dhaba-red) / 0.18),
+                0 4px 12px oklch(var(--dhaba-earth) / 0.12);
+  }
+
+  .price-badge {
+    background: linear-gradient(135deg,
+      oklch(var(--dhaba-red)) 0%,
+      oklch(var(--dhaba-gold) / 0.9) 100%
+    );
+  }
+
+  .tab-active {
+    background: oklch(var(--dhaba-red));
+    color: oklch(var(--dhaba-cream));
+  }
+}
+
+/* ── Keyframes ────────────────────────────────────────────── */
+@keyframes accordion-down {
+  from { height: 0 }
+  to { height: var(--radix-accordion-content-height) }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height) }
+  to { height: 0 }
+}
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes shimmer {
+  from { background-position: -400px 0; }
+  to   { background-position:  400px 0; }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease forwards;
+}
+.animate-fade-in-up-delay-1 {
+  animation: fadeInUp 0.6s ease 0.15s forwards;
+  opacity: 0;
+}
+.animate-fade-in-up-delay-2 {
+  animation: fadeInUp 0.6s ease 0.3s forwards;
+  opacity: 0;
+}
+.animate-fade-in-up-delay-3 {
+  animation: fadeInUp 0.6s ease 0.45s forwards;
+  opacity: 0;
+}
